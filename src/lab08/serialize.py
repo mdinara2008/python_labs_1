@@ -24,7 +24,6 @@ def students_from_json(path):
             raise ValueError(f"Ошибка в записи #{i}: {e}")
     return result
 
-
 if __name__ == "__main__":
   import sys
   from src.lab08.models import format_student

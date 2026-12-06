@@ -15,6 +15,7 @@ python3 -m src.lab08.serialize bad
 ## 2. Результаты работы
 
 ### 1. Корректные записи туда-обратно
+![](../../images/lab08/img1.png) 
 <img width="638" height="72" alt="img1" src="https://github.com/user-attachments/assets/3d5323da-b4f2-4825-98d1-65328c0e72c0" />
 
 ### 2. Запись с неверной датой (2003-02-30)
