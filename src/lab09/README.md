@@ -52,6 +52,8 @@ python3 -m src.lab09.cli_students remove --fio "Сидоров Максим"
 ![](../../images/lab09/img6_1.png)
 
 **Файл CSV:**
+
+
 ![](../../images/lab09/img6_2.png)
 
 
@@ -63,6 +65,8 @@ python3 -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 4.8
 ![](../../images/lab09/img5_1.png)
 
 **Файл CSV:**
+
+
 ![](../../images/lab09/img5_2.png)
 
 
@@ -75,4 +79,6 @@ python3 -m src.lab09.cli_students add --fio "Ошибкин Тест" --birthdat
 
 
 ## Итоговый файл students.csv
+
+
 ![](../../images/lab09/img8.png)
