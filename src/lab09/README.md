@@ -12,6 +12,8 @@ python3 -m src.lab09.cli_students add --fio "Сидоров Максим" --birt
 ![](../../images/lab09/img2_3.png)
 
 **Файл CSV:**
+
+
 ![](../../images/lab09/img2_4.png)
 
 
