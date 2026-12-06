@@ -72,7 +72,7 @@ python3 -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 4.8
 
 ### 6. Проверка валидации при неверном gpa
 ```bash
-python3 -m src.lab09.cli_students add --fio "Ошибкин Тест" --birthdate 2007-01-01 --group БИВТ-26-6-1 --gpa 9.9
+python3 -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate 2007-01-01 --group БИВТ-26-6-1 --gpa 9.9
 ```
 **Терминал:**
 ![](../../images/lab09/img7.png)
