@@ -38,13 +38,6 @@ def save_students(path, students):
         writer.writerows(students)
 
 
-def add_student(path, student):
-    validate_student(student)
-    students = load_students(path)
-    students.append(student_from_dict(student))
-    save_students(path, students)
-    
-
 def list_students(path, sort_by=None):
     if sort_by not in (None, "fio", "gpa"):
         raise ValueError(f"Неизвестный параметр сортировки: {sort_by}")
@@ -57,6 +50,13 @@ def list_students(path, sort_by=None):
         return sorted(students, key=lambda s: s["gpa"])
         
     return students
+
+
+def add_student(path, student):
+    validate_student(student)
+    students = load_students(path)
+    students.append(student_from_dict(student))
+    save_students(path, students)
 
 
 def find_students(path, substr):
