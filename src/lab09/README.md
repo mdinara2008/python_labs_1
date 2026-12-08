@@ -3,6 +3,7 @@
 ## Служебные функции хранилища
 ```python
 def ensure_storage(path):
+    '''создать файл с заголовком, если его ещё нет'''
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -11,6 +12,7 @@ def ensure_storage(path):
 
 ```python
 def load_students(path):
+    '''прочитать все записи из CSV'''
     ensure_storage(path)
     rows = []
     with open(path, "r", encoding="utf-8", newline="") as f:
@@ -29,6 +31,7 @@ def load_students(path):
 
 ```python
 def save_students(path, students):
+    '''перезаписать файл целиком'''
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -40,6 +43,7 @@ def save_students(path, students):
 ## CRUD
 ```python
 def add_student(path, student):
+    '''добавление студента'''
     validate_student(student)
     students = load_students(path)
     students.append(student_from_dict(student))
@@ -48,6 +52,7 @@ def add_student(path, student):
 
 ```python
 def list_students(path, sort_by=None):
+    '''получить всех студентов'''
     if sort_by not in (None, "fio", "gpa"):
         raise ValueError(f"Неизвестный параметр сортировки: {sort_by}")
         
@@ -63,6 +68,7 @@ def list_students(path, sort_by=None):
 
 ```python
 def find_students(path, substr):
+    '''поиск по подстроке в ФИО'''
     rows = load_students(path)
     substr = substr.lower()
     return [r for r in rows if substr in r["fio"].lower()]
@@ -70,6 +76,7 @@ def find_students(path, substr):
 
 ```python
 def remove_student(path, fio):
+    '''удаление по ФИО'''
     rows = load_students(path)
     new_rows = [r for r in rows if r["fio"] != fio]
     deleted_count = len(rows) - len(new_rows)
@@ -81,6 +88,7 @@ def remove_student(path, fio):
 
 ```python
 def update_student(path, fio, **fields):
+    '''обновление полей существующей записи'''
     for key in fields:
         if key not in HEADER:
             raise KeyError(f"Неизвестное поле студента: {key}")
