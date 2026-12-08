@@ -1,5 +1,103 @@
 # ЛР9 — «База данных» на CSV: CRUD-функции над students.csv и CLI
 
+## Служебные функции хранилища
+```python
+def ensure_storage(path):
+    path = Path(path)
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(",".join(HEADER)+"\n", encoding="utf-8")
+```
+
+```python
+def load_students(path):
+    ensure_storage(path)
+    rows = []
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None or list(reader.fieldnames) != list(HEADER):
+            raise ValueError(f"Неверный заголовок CSV: {reader.fieldnames}")
+            
+        for row in reader:
+            if None in row:
+                raise ValueError(f"Есть лишние колонки в строке: {row}")
+            row["gpa"] = float(row["gpa"])
+            student = student_from_dict(row)
+            rows.append(student)
+    return rows
+```
+
+```python
+def save_students(path, students):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=HEADER)
+        writer.writeheader()
+        writer.writerows(students)
+```
+
+## CRUD
+```python
+def add_student(path, student):
+    validate_student(student)
+    students = load_students(path)
+    students.append(student_from_dict(student))
+    save_students(path, students)
+```
+
+```python
+def list_students(path, sort_by=None):
+    if sort_by not in (None, "fio", "gpa"):
+        raise ValueError(f"Неизвестный параметр сортировки: {sort_by}")
+        
+    students = load_students(path)
+    
+    if sort_by == "fio":
+        return sorted(students, key=lambda s: s["fio"])
+    elif sort_by == "gpa":
+        return sorted(students, key=lambda s: s["gpa"])
+        
+    return students
+```
+
+```python
+def find_students(path, substr):
+    rows = load_students(path)
+    substr = substr.lower()
+    return [r for r in rows if substr in r["fio"].lower()]
+```
+
+```python
+def remove_student(path, fio):
+    rows = load_students(path)
+    new_rows = [r for r in rows if r["fio"] != fio]
+    deleted_count = len(rows) - len(new_rows)
+    
+    if deleted_count > 0:
+        save_students(path, new_rows)
+    return deleted_count
+```
+
+```python
+def update_student(path, fio, **fields):
+    for key in fields:
+        if key not in HEADER:
+            raise KeyError(f"Неизвестное поле студента: {key}")
+            
+    rows = load_students(path)
+    for i, r in enumerate(rows):
+        if r["fio"] == fio:
+            updated = dict(r)
+            updated.update(fields)
+            validate_student(updated)
+            rows[i] = student_from_dict(updated)
+            save_students(path, rows)
+            return True
+        
+    return False
+```
+
 ### 1. Добавление студентов (add)
 ```bash
 python3 -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate 2007-10-10 --group БИВТ-26-6-1 --gpa 4.3
