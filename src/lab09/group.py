@@ -32,7 +32,7 @@ def load_students(path):
 def save_students(path, students):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, mode="w", encoding="utf-8", newline="") as f:
+    with open(path, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=HEADER)
         writer.writeheader()
         writer.writerows(students)
