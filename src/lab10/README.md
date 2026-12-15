@@ -112,7 +112,7 @@ def queue_is_empty(q: deque) -> bool:
 ```
 
 **Пример выполнения функций (`python3 -m src.lab10.structures`):**
-![](../images/lab10/img1.png)
+![](../../images/lab10/img1.png)
 
 
 ## Задание B
@@ -269,14 +269,14 @@ def ll_repr(head: Node | None) -> str:
 ```
 
 **Пример выполнения функций (`python3 -m src.lab10.linked_list`):**
-![](../images/lab10/img2.png)
+![](../../images/lab10/img2.png)
 
 
 ## Задание C
 
 ### Результат в терминале
-![](../images/lab10/img3.png)
-![](../images/lab10/img4.png)
+![](../../images/lab10/img3.png)
+![](../../images/lab10/img4.png)
 
 ### Выводы
 
