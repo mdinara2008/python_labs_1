@@ -276,6 +276,8 @@ def ll_repr(head: Node | None) -> str:
 
 ### Результат в терминале
 ![](../../images/lab10/img3.png)
+
+### Результат .csv
 ![](../../images/lab10/img4.png)
 
 ### Выводы
